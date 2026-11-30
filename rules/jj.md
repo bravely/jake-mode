@@ -1,0 +1,28 @@
+# jj (Jujutsu)
+
+Adapted from the jj section of David Crespo's CLAUDE.md: https://github.com/david-crespo/dotfiles/blob/main/claude/CLAUDE.md
+
+When working on a set of unpushed revs, we generally treat the stack as a whole as the unit of work rather than one commit at a time. The goal is the most logical, coherent, and reviewable set of commits to end up pushed. That doesn't mean we want a bunch of tiny commits.
+
+- Within a turn, squash, split, rebase, describe, and abandon the revs you've made freely to get the clearest result.
+- While the user is still giving feedback on a rev, put follow-up edits in that same rev, not a new one; they're reviewing it as a whole. Once they've moved on, it's settled, and a later change to it goes on top: make the change, let the user review it as its own diff, and squash it in when they say to. Keep the working copy at the tip. If you need a different rev checked out, use a workspace instead of moving it.
+- A PR branch of the user's own can be rewritten and force-pushed: restacking it after a PR below it merged, or folding a fix into the rev it belongs to. Every other pushed rev, such as a branch someone else is building on, is outside the stack. A change to one of those becomes a new rev on top, and squashing into it waits until the user decides to force-push.
+- A squash or rebase can conflict with later revs that touch the same lines. Resolve conflicts that are straightforward and follow from what the user asked for. Mention a resolution when the user would want to know, such as when it changed a later rev in a way they didn't ask for.
+- Undoing your own edits with `jj restore` is routine. Ask before a restore that would discard edits the user made.
+- In auto mode, these points decide whether a squash, rebase, abandon, or restore is fine. The subcommand alone isn't a reason to stop; what matters is whether it rewrites someone else's pushed revs, changes a settled rev without the user saying so, or discards the user's edits.
+
+Commands and conventions:
+
+- When you start work that changes versioned files in this repo and you're on an empty commit with no description, describe it before you start editing. A rev meant to be squashed into another can be left undescribed. Descriptions are how the user reads the stack in `jj log`: one imperative line, under about 50 chars, saying what changed. A few words of why are fine if they fit ("Drop file count, index too large"); a sentence of rationale is not. Longer reasoning goes in a body after a blank line, or in the PR. Update it as the work changes. Leave off a topic prefix like "Audit log: " that a series of commits would share; the PR covers the theme.
+- To trace the origin of a line: `jj file annotate <file> | grep '<pattern>'`, then `jj log -r <id>` for context. If that rev is a refactor/move, repeat with `-r <id>-` (and the old path if renamed) until you find the substantive change.
+- In jj repos, use jj for everything git would do (`jj status`, `jj diff`, `jj diff -r @-`, `jj log`, `jj file annotate`, ...). Fall back to git only when jj has no way to do the thing.
+- To view a file at a revision, use `jj file show <path> -r <rev>` (not `jj cat`).
+- To exclude paths from a jj command, use fileset syntax: `jj diff '~dir1 & ~dir2'` or `jj restore '~package-lock.json'`
+- for parallel approaches, use `jj new <base>` to create siblings from a common base, implement each approach, then compare. bookmarks are unnecessary for this workflow
+- use `jjw` to manage jj workspaces: `jjw create [name] [-r <revset>]` (or `jjw c`) creates a workspace at `~/jj-workspaces/<repo>-<name>` (numbered if no name) and cds into it, `jjw ls` lists workspaces, `jjw rm [--discard] <names or paths...>` removes them, and bare `jjw` opens a picker. Create workspaces with `jjw c <name>`, not `jj workspace add`: it copies the ignored files the repo's `.worktreeinclude` lists, symlinks `.claude/settings.local.json`, `.claude/notes` and `CLAUDE.local.md` from the main checkout, and `~/jj-workspaces` is where workspaces are expected to live, so other tools and the user can find them. `jjw` is a zsh function; where it isn't defined, `jjw-cmd` takes the same subcommands and prints the new workspace's path instead of changing directory. Claude Code's worktree sessions already run in one, made by the `WorktreeCreate` hook.
+- Non-destructive jj operations are generally allowlisted. Check `jj log` immediately before any `jj new`: the working copy may have changed since you last looked, and if you're already on an empty undescribed commit, use it instead of stacking another.
+- when using `jj squash`, avoid the editor popup with `-m 'msg'` or `-u` to keep the destination message. These flags are mutually exclusive.
+- The user may squash your work into the previous commit while you're working. This is normal — check `@-` (e.g., `jj diff -r @-`) if you need to confirm your changes landed.
+- `--ignore-immutable` may be needed when abandoning divergent commits from other authors, e.g., after rebasing on their branch and force pushing
+- `jj dt` and `jj dts` are custom aliases that diff `@` against its fork point from trunk, like a GitHub PR diff, leaving out lock files. `jj dt` shows the full diff, `jj dts` shows `--stat`, and `jj dt -f <rev>` diffs from another base instead, such as the PR below in a stack.
+- After a PR at the bottom of a stack merges, `jj restack` moves every change of the user's above trunk onto trunk and drops the ones the squash merge already landed. Then push the bookmarks it moved. It also moves any workspace whose working copy is in that stack, so don't run it while an agent is editing in one.
