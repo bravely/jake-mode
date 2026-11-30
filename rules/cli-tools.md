@@ -1,6 +1,6 @@
 # Installed CLIs come first
 
-For the jobs below, the installed CLI is the route, ahead of a connector, the browser or `curl`. Check `command -v <tool>` before calling a job impossible, since a cloud session loads this rule without the tools, and take flags from `--help`. Signing in to any of them is my job; where a bullet names a status command, it shows whether a session is active.
+For the jobs below, the installed CLI is the route, ahead of a connector, the browser or `curl`. Check `command -v <tool>` before calling a job impossible, since a cloud session loads this rule without the tools, and take flags from `--help`. `command -v` misses a Mac app's CLI kept inside its bundle, such as Rex's `rex`, so look in `/Applications` too before saying a tool isn't installed. Signing in to any of them is my job; where a bullet names a status command, it shows whether a session is active.
 
 - **`gh`**: anything on GitHub, private repos included.
 - **`gws`**: my personal Google account, jake@demarest-mays.com, which the session's Google connectors can't reach: Gmail, Calendar, Drive and the rest. `gws schema <service.resource.method>` gives a call's parameters and body. `gws auth status` shows the account and its scopes.
