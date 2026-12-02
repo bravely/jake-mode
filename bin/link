@@ -97,6 +97,7 @@ main() {
   printf '\n%s: %d linked, %d already current, %d left to account sync, %d pruned, %d failed\n' \
     "$([ "$DRY_RUN" -eq 1 ] && echo 'dry run' || echo 'done')" \
     "$LINKED" "$CURRENT" "$SKIPPED" "$PRUNED" "$FAILED"
+  [ "$SKIPPED" -eq 0 ] || printf '%d skills come from the jake-mode account plugin; for their latest versions, click Check for updates on its marketplace in Claude (Customize > Plugins).\n' "$SKIPPED"
 
   [ "$FAILED" -eq 0 ]
 }
@@ -246,8 +247,6 @@ link_kind() {
       if [ -L "$dest" ] && [ "$(link_target "$dest")" = "$src" ] && [ "$PRUNE" -eq 0 ]; then
         printf 'skip %s (%s), but an earlier link is still there; --prune removes it\n' \
           "$name" "$("${kind}_unwanted_reason")"
-      else
-        printf 'skip %s (%s)\n' "$name" "$("${kind}_unwanted_reason")"
       fi
       continue
     fi
