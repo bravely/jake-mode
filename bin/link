@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Link this repository's skills and rules into a harness, one symlink per
-# entry, touching only entries this repository owns.
+# Link this repository's skills, rules and user CLAUDE.md into a harness,
+# one symlink per entry, touching only entries this repository owns.
 #
 # A harness scans only the top level of its skills directory, so a skill
 # nested in a category folder is invisible to it. Claude Code loads every
@@ -40,12 +40,13 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # The kinds of entry, in the order they are linked. --skip validates
 # against this list, and every per-kind function below is named after it.
-KINDS=(skills rules)
+KINDS=(skills rules instructions)
 
 # Where each kind lands. The environment sets the machine's default,
 # --skills-target and --rules-target override it for one run.
 SKILLS_TARGET="${JAKE_MODE_SKILLS_TARGET:-$HOME/.claude/skills}"
 RULES_TARGET="${JAKE_MODE_RULES_TARGET:-$HOME/.claude/rules}"
+INSTRUCTIONS_TARGET="${JAKE_MODE_INSTRUCTIONS_TARGET:-$HOME/.claude}"
 
 # Command-line switches. parse_args sets them; link_kind and say read
 # them. All off by default: a bare run links what is missing and stops at
@@ -108,6 +109,7 @@ parse_args() {
     case "$1" in
       --skills-target) SKILLS_TARGET="${2:?--skills-target needs a directory}"; shift 2 ;;
       --rules-target)  RULES_TARGET="${2:?--rules-target needs a directory}"; shift 2 ;;
+      --instructions-target) INSTRUCTIONS_TARGET="${2:?--instructions-target needs a directory}"; shift 2 ;;
       --skip)
         known_kind "${2:-}" || usage_error "unknown kind: '${2:-}' (kinds: ${KINDS[*]})"
         SKIP+=("$2"); shift 2 ;;
@@ -135,11 +137,16 @@ one symlink per entry. Kinds, and where they go on this machine:
            -> ${SKILLS_TARGET/#$HOME/~}  (\$JAKE_MODE_SKILLS_TARGET)
   rules    every .md file
            -> ${RULES_TARGET/#$HOME/~}  (\$JAKE_MODE_RULES_TARGET)
+  instructions  claude-code/CLAUDE.md, the user-level CLAUDE.md
+           -> ${INSTRUCTIONS_TARGET/#$HOME/~}  (\$JAKE_MODE_INSTRUCTIONS_TARGET)
 
 Options:
       --skills-target DIR  Harness skills directory for this run
       --rules-target DIR   Harness rules directory for this run
-      --skip KIND          Leave one kind alone (skills or rules); repeatable
+      --instructions-target DIR
+                           Where the user CLAUDE.md goes for this run
+      --skip KIND          Leave one kind alone (skills, rules or
+                           instructions); repeatable
   -n, --dry-run            Print what would change, touch nothing
       --prune              Remove links into this repo whose entry no longer exists
   -f, --force              Replace a conflicting entry that this repo does not own
@@ -330,6 +337,16 @@ rules_entries() {
 rules_live()    { [ -f "$1" ]; }
 rules_wanted()  { return 0; }
 rules_unwanted_reason() { :; }
+
+# instructions: the user-level CLAUDE.md, which Claude Code loads into
+# every session alongside the rules. Only claude-code/CLAUDE.md counts; the
+# directory's other files are not entries.
+instructions_source()  { printf '%s\n' "$REPO_ROOT/claude-code"; }
+instructions_target()  { printf '%s\n' "$INSTRUCTIONS_TARGET"; }
+instructions_entries() { [ ! -f "$REPO_ROOT/claude-code/CLAUDE.md" ] || printf '%s\n' "$REPO_ROOT/claude-code/CLAUDE.md"; }
+instructions_live()    { [ "$1" = "$REPO_ROOT/claude-code/CLAUDE.md" ] && [ -f "$1" ]; }
+instructions_wanted()  { return 0; }
+instructions_unwanted_reason() { :; }
 
 # Is this checkout a git worktree? Returns 0 if so. Links into a worktree
 # die with it, so main refuses a real run when this is true.
