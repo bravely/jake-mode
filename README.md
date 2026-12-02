@@ -196,8 +196,8 @@ not own.
 | `claude-code/` | The user-level CLAUDE.md for Claude Code |
 | `.claude-plugin/` | The marketplace, which offers the Account plugin |
 | `plugins/jake-mode/` | The Account plugin: its manifest, and one symlink per `all` skill |
-| `bin/` | Wiring (`link`, `cloud-setup`) and the Account plugin check (`account-plugin`) |
-| `.github/workflows/` | The `account-plugin` check and the tests |
+| `bin/` | Wiring (`link`, `cloud-setup`), the Account plugin check (`account-plugin`), and the Claude.ai paste reminder (`claude-ai-reminder`) |
+| `.github/workflows/` | The `account-plugin` check, the tests, and the Claude.ai paste reminder |
 | `test/` | bats tests for the scripts in `bin/` |
 | `licenses/` | Upstream license texts |
 | `GLOSSARY.md` | The terms this library uses for its own skills: Promoted, Experimental, Reach, Account plugin, Wiring |
