@@ -1,0 +1,34 @@
+# Remind me to paste the Claude.ai preferences into each Claude account.
+#
+# claude.ai has no API for a profile's personal preferences, so
+# claude-ai/preferences.md reaches chat only by a paste into each account,
+# personal and work. When a merge to main changes that file, this puts one
+# Todoist Inbox task per account, each linking the file as merged.
+#
+# Only a push to main runs it, so a pull request that never merges asks for
+# no paste. The work itself is bin/claude-ai-reminder; its tests run in the
+# test workflow.
+#
+# Needs the repository secret TODOIST_API_TOKEN, a Todoist API token from
+# Todoist's Settings > Integrations > Developer.
+
+name: claude-ai-reminder
+
+on:
+  push:
+    branches: [main]
+    paths: [claude-ai/preferences.md]
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create the Todoist reminders
+        env:
+          TODOIST_API_TOKEN: ${{ secrets.TODOIST_API_TOKEN }}
+        run: bin/claude-ai-reminder

@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+#
+# Put a reminder in the Todoist Inbox to paste the Claude.ai preferences
+# into each Claude account.
+#
+# claude.ai has no API for a profile's preferences, so a change to
+# claude-ai/preferences.md reaches chat only when it is pasted into each
+# account by hand. The claude-ai-reminder workflow runs this after a merge
+# to main that touched that file.
+
+set -euo pipefail
+
+: "${TODOIST_API_TOKEN:?TODOIST_API_TOKEN must hold a Todoist API token}"
+
+# The file as it stood at the merge, so the task still shows the version it
+# was made for after a later change. GitHub Actions sets these three.
+PREFERENCES_URL="${GITHUB_SERVER_URL:?}/${GITHUB_REPOSITORY:?}/blob/${GITHUB_SHA:?}/claude-ai/preferences.md"
+
+# Create one Inbox task asking for the paste into the account named $1.
+create_task() {
+  # Built apart from the curl call so a jq failure stops the script.
+  local body
+  body="$(jq -n \
+    --arg content "Paste the updated Claude.ai preferences into the $1 Claude account" \
+    --arg description "Signed in to claude.ai as the $1 account, open Settings and replace the personal preferences with the file's contents: $PREFERENCES_URL" \
+    '{content: $content, description: $description}')"
+  curl -sS --fail-with-body -X POST \
+    -H "Authorization: Bearer $TODOIST_API_TOKEN" \
+    -H 'Content-Type: application/json' \
+    --data "$body" \
+    https://api.todoist.com/api/v1/tasks
+}
+
+for account in personal work; do
+  create_task "$account"
+done
