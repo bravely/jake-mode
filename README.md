@@ -34,6 +34,12 @@ Each surface gets its own file, written for what I use it for.
   most of my coding happens. Claude Code loads it into every session along with
   the rules, so it holds the coding background that isn't a rule of its own.
   `bin/link` wires it.
+- **`claude-ai/preferences.md`** is for chat on claude.ai and mobile, which is
+  mostly not code. claude.ai has no API for a profile's personal preferences,
+  so the file reaches each account, personal and work, only by a paste into
+  Settings. When a merge to main changes it, the `claude-ai-reminder` workflow
+  puts one Todoist Inbox task per account asking for that paste. The workflow
+  needs the repository secret `TODOIST_API_TOKEN`.
 
 Run it with `--help` for the other options, or read
 [`skills/meta/wire-skills/SKILL.md`](skills/meta/wire-skills/SKILL.md) for the
@@ -194,6 +200,7 @@ not own.
 | `skills/machine/` | Per-machine services a session sets up on request, such as a repo's Remote Control server |
 | `rules/` | Global rules, one concern per file |
 | `claude-code/` | The user-level CLAUDE.md for Claude Code |
+| `claude-ai/` | The personal preferences pasted into each claude.ai account |
 | `.claude-plugin/` | The marketplace, which offers the Account plugin |
 | `plugins/jake-mode/` | The Account plugin: its manifest, and one symlink per `all` skill |
 | `bin/` | Wiring (`link`, `cloud-setup`), the Account plugin check (`account-plugin`), and the Claude.ai paste reminder (`claude-ai-reminder`) |
