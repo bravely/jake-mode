@@ -21,10 +21,19 @@ way, one link per file. One command makes both sets of links:
 bin/link
 ```
 
-That flattens `skills/<category>/<skill-name>/` into `~/.claude/skills/<skill-name>`
-and links `rules/<name>.md` into `~/.claude/rules/<name>.md`. The repository
-organizes its entries however it likes, and the links flatten them at the
-boundary.
+That flattens `skills/<category>/<skill-name>/` into `~/.claude/skills/<skill-name>`,
+links `rules/<name>.md` into `~/.claude/rules/<name>.md`, and links
+`claude-code/CLAUDE.md` to `~/.claude/CLAUDE.md`. The repository organizes its
+entries however it likes, and the links flatten them at the boundary.
+
+## Standing instructions: Claude Code and Claude.ai
+
+Each surface gets its own file, written for what I use it for.
+
+- **`claude-code/CLAUDE.md`** is the user-level CLAUDE.md for Claude Code, where
+  most of my coding happens. Claude Code loads it into every session along with
+  the rules, so it holds the coding background that isn't a rule of its own.
+  `bin/link` wires it.
 
 Run it with `--help` for the other options, or read
 [`skills/meta/wire-skills/SKILL.md`](skills/meta/wire-skills/SKILL.md) for the
@@ -184,6 +193,7 @@ not own.
 | `skills/productivity/` | Personal productivity: task capture in Todoist, the GTD weekly review and retro, call notes, scheduling availability |
 | `skills/machine/` | Per-machine services a session sets up on request, such as a repo's Remote Control server |
 | `rules/` | Global rules, one concern per file |
+| `claude-code/` | The user-level CLAUDE.md for Claude Code |
 | `.claude-plugin/` | The marketplace, which offers the Account plugin |
 | `plugins/jake-mode/` | The Account plugin: its manifest, and one symlink per `all` skill |
 | `bin/` | Wiring (`link`, `cloud-setup`) and the Account plugin check (`account-plugin`) |

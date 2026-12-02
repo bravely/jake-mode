@@ -43,7 +43,7 @@ with no `conflict:`, `worktree:` or `dangling:` line:
 bin/link
 ```
 
-One run wires both kinds of entry. Skills: every directory under `skills/`
+One run wires all three kinds of entry. Skills: every directory under `skills/`
 that contains a `SKILL.md`, linked under the directory name into
 `~/.claude/skills/`, **except** skills whose front matter sets
 `metadata.reach: all`. Those are carried by the Account plugin, which the
@@ -54,21 +54,23 @@ them anyway, to try an edit before it is merged; a later plain
 `~/.claude/rules/`, which Claude Code loads into every session, following
 symlinks. One link per rule rather than linking the directory itself, so
 machine-local rules this repository knows nothing about can sit alongside
-ours.
+ours. Instructions: `claude-code/CLAUDE.md`, linked to `~/.claude/CLAUDE.md`,
+the user-level CLAUDE.md that Claude Code also loads into every session.
 
 Re-running is safe; it only touches entries it owns, and it checks every kind
-before it touches either. A plain copy already sitting in a target with
+before it touches any. A plain copy already sitting in a target with
 identical content is adopted, swapped for a link without `--force`, since
 nothing is lost.
 
 Point a kind at a different harness with its target flag:
 
 ```bash
-bin/link --skills-target ~/.config/some-other-agent/skills --skip rules
+bin/link --skills-target ~/.config/some-other-agent/skills --skip rules --skip instructions
 ```
 
 `--skip` leaves a kind alone entirely, for a harness that has no notion of
-it. Set `JAKE_MODE_SKILLS_TARGET` or `JAKE_MODE_RULES_TARGET` instead when a
+it. Set `JAKE_MODE_SKILLS_TARGET`, `JAKE_MODE_RULES_TARGET` or
+`JAKE_MODE_INSTRUCTIONS_TARGET` instead when a
 machine's default target is never the `~/.claude` one, so you do not have to
 pass the flag on every run.
 
