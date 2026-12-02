@@ -13,6 +13,14 @@
 # on their own and still break the plugin together. Each push to main is
 # checked as well, so a break that gets through shows up right away.
 #
+# `edited` is there for stacked pull requests. One based on another
+# branch is skipped by the branches filter; when its parent merges,
+# GitHub moves its base to main, and that change arrives only as an
+# `edited` event. Without it the required check never runs and the pull
+# request stays blocked. A title or body edit reruns the check too, which
+# is cheap. The job has no `if` on purpose: a skipped required check
+# counts as passing, and the cancel below would drop the real run.
+#
 # The work itself is bin/account-plugin, which also runs locally.
 
 name: account-plugin
@@ -20,6 +28,7 @@ name: account-plugin
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
 
