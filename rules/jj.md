@@ -2,7 +2,7 @@
 
 Adapted from the jj section of David Crespo's CLAUDE.md: https://github.com/david-crespo/dotfiles/blob/main/claude/CLAUDE.md
 
-When working on a set of unpushed revs, treat the stack as a whole as the unit of work. The goal is the most logical, coherent and reviewable set of commits to end up pushed, which is rarely a pile of tiny ones.
+Plan unpushed work as a stack of small PRs, one idea each, ordered in advance. Within each PR, shape the commits into the clearest reviewable set.
 
 - Within a turn, squash, split, rebase, describe and abandon the revs you've made freely to get the clearest result.
 - While the user is still giving feedback on a rev, put follow-up edits in that same rev; they're reviewing it as a whole. Once they've moved on, the rev is settled, and a later change to it goes on top: make the change, let the user review it as its own diff, and squash it in when they say to. Keep the working copy at the tip, and use a workspace when you need a different rev checked out.
