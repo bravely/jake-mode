@@ -243,6 +243,13 @@ changes. The library ships the generator. The project owns the output.
 **Cross-skill references go by name, not path.** A skill names which principle
 governs and lets the harness resolve it.
 
+## Credits
+
+Some rules adapt guidance from [David Crespo's CLAUDE.md](https://github.com/david-crespo/dotfiles/blob/main/claude/CLAUDE.md):
+
+- `rules/agent-speed-estimates.md`, from his line on estimating at agent speed.
+- `rules/jj.md`, from his jj section.
+
 ## License and attribution
 
 Original content is MIT licensed; see [`LICENSE`](LICENSE). Ported skills keep
