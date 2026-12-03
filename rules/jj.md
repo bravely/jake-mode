@@ -1,7 +1,5 @@
 # jj (Jujutsu)
 
-Adapted from the jj section of David Crespo's CLAUDE.md: https://github.com/david-crespo/dotfiles/blob/main/claude/CLAUDE.md
-
 Plan unpushed work as a stack of small PRs, one idea each, ordered in advance. Within each PR, shape the commits into the clearest reviewable set.
 
 - Within a turn, squash, split, rebase, describe and abandon the revs you've made freely to get the clearest result.
