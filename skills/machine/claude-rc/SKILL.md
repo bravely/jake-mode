@@ -20,7 +20,9 @@ this skill covers what a session needs around it.
   since the command landed. Ask the user to run `chezmoi apply`, then retry.
 - **Only on request.** Each server lets the account start sessions in that
   repo in auto permission mode. Never set one up because a repo looks like it
-  could use one.
+  could use one. The exception is jake-mode: every `chezmoi apply` runs
+  `claude-rc ensure ~/dev/jake-mode`, so when its server is missing, the
+  one-time steps below are usually what's left.
 
 ## Commands
 
