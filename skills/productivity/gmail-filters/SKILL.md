@@ -7,7 +7,7 @@ metadata:
 
 # Gmail filters
 
-The **list** is `email-filters/personal.yaml` in the private repo `~/dev/jake-private`, and Gmail follows it. The work account's filters are not in it; `email-triage` handles those.
+The **list** is `email-filters/personal.yaml` in the private repo `~/dev/jake-private`, and Gmail follows it. The Solace account's filters are not in it; `email-triage` handles those.
 
 The list holds real senders and subjects. Keep its contents inside jake-private, and give any public repo, web search or URL invented ones.
 
