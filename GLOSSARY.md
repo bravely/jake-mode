@@ -52,3 +52,9 @@ A stream's mail already sitting in the Gmail inbox. Its decision is to archive i
 **Category**:
 Related streams presented together so they can share one decision, such as every account-security notice. Each stream in it still gets its own filter.
 _Avoid_: Bucket, type
+
+## Demos
+
+**Demo video**:
+A recording of an app being driven by an agent, made to show a person how it behaves, such as a change working or a bug reproducing.
+_Avoid_: Screencast, recording, on its own
