@@ -58,3 +58,13 @@ _Avoid_: Bucket, type
 **Demo video**:
 A recording of an app being driven by an agent, made to show a person how it behaves, such as a change working or a bug reproducing.
 _Avoid_: Screencast, recording, on its own
+
+## Pull requests
+
+**Stack**:
+Pull requests that each target the branch of the one below, with the bottom one targeting trunk.
+_Avoid_: Chain
+
+**GitHub native stack**:
+A Stack that GitHub links as one. Merging a lower PR makes GitHub rebase and retarget the PRs above it.
+_Avoid_: Native stack, on its own
