@@ -85,7 +85,7 @@ Check the rules in this order. The first one that matches gives the default for 
 5. **Needs action later.** Add a Todoist Inbox task, then archive the backlog. Future: nothing.
 6. **A tool the user works in directly.** Backlog: archive. Future: filter.
 7. **The company's own product emails, as test mail.** Backlog: archive. Future: filter.
-8. **Senders with mixed mail.** Filter narrowly (exact address plus a subject term) and widen it in later runs. Protected mail stays in the inbox (see Filters).
+8. **Senders with mixed mail.** Filter one kind of mail at a time, and add a filter for another kind once the user has decided on it. Protected mail stays in the inbox (see Filters).
 9. **Promos and newsletters.** Fix it at the source: unsubscribe (see below), then archive the backlog. Future: no filter unless the unsubscribe didn't take.
 10. **Routine notices that need nothing** (calendar invites and replies, benefits and HR, document shares and mentions, bounces once you've checked who bounced). Backlog: archive. Future: no filter. This is the most common outcome.
 11. **Anything else.** Give the gist, and archive on the user's yes, read or unread.
@@ -110,7 +110,8 @@ A filter skips the inbox and leaves mail unread, except where rule 2 keeps mail 
 - **Existing filters**: the live list (`gws gmail users settings filters list`) is the reference, so keep no copy of it. A stream that an existing filter already handles gets no new filter. When an existing filter is wrong or too narrow, propose replacing it. Where the route can't list filters, say in the batch that this check was skipped.
 - **Protected mail**: a filter on mail to the user directly never takes these out of the inbox: codes, redemption steps or other unique details; security or fraud alerts; account changes (a cancellation, a declined payment, a changed setting); and personal mail or support replies.
 - **Label**: on the personal account a filter adds a label only when the user has named one for that mail, and `Security` is the only one so far. On the work account every filter adds one, named for the source, nested under the group's label for group mail (`Team/Acme`, or `Acme` for mail to the user directly). Use an existing label before creating a new one, so a second stream from the same source lands where the first one did.
-- **Query**: exact sender addresses by default. A whole domain is fine when the breadth check shows every address on it gets the same decision. Group mail needs `to:<group>` plus subject or body terms, since its From line is the group's own address.
+- **One company, one kind of mail**: Netflix sign-in codes and Spotify sign-in codes are two filters, so the user can check or change either alone. Two addresses the same company sends that mail from share one.
+- **Query**: as narrow as it can be and still catch the next message of its kind. Use the exact sender address plus the subject words those messages share. Match a domain only when the sender's address changes with every message, as Anthropic's security alerts do. Group mail needs `to:<group>` plus subject or body terms, since its From line is the group's own address.
 - **Dry run**: count the Gmail inbox mail the query matches. With Windmill, run the script with `dry_run: true`; its output holds counts only.
 - **Breadth check**: check the subjects of the matching mail, across all mail rather than just the inbox, through the reading route (the Gmail connector or `gws`), never through Windmill output. A query that catches protected mail, or mail another rule would keep, is too broad: narrow it before it joins the list.
 
