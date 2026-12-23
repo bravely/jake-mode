@@ -53,6 +53,10 @@ A stream's mail already sitting in the Gmail inbox. Its decision is to archive i
 Related streams presented together so they can share one decision, such as every account-security notice. Each stream in it still gets its own filter.
 _Avoid_: Bucket, type
 
+**Section**:
+A group of related streams that email triage works through before running the batch, such as receipts. Its streams can each get a different decision, unlike a category's.
+_Avoid_: Group (a group is an address that mail is sent to)
+
 ## Demos
 
 **Demo video**:
