@@ -1,6 +1,6 @@
 ---
 name: email-triage
-description: "Gmail inbox triage for the user's work or personal account: go stream by stream, deciding what happens to the mail already there and to future mail (archive, filter, unsubscribe, task, spam, or leave alone), then create the approved filters in one batch. Use when the user asks to clean up, triage, process or review their email or Gmail inbox."
+description: "Gmail inbox triage for the user's work or personal account: go stream by stream, deciding what happens to the mail already there and to future mail (archive, filter, unsubscribe, task, spam, or leave alone), then apply the approved changes in batches. Use when the user asks to clean up, triage, process or review their email or Gmail inbox."
 metadata:
   reach: all
   experimental: true
@@ -47,20 +47,20 @@ A settled preference becomes the recommendation for its stream, and its standing
 ## Running it
 
 1. **Confirm the route, read the preferences, and list the existing filters** (see Filters).
-2. **Take inventory.** Split the Gmail inbox by recipient first: mail to the user directly, and mail to each group. A group rewrites the From line to its own address, so grouping by sender alone merges everything sent to it into one stream. The user picks which part to start on. Within a part, group by sender, then by kind of mail, and work largest stream first.
+2. **Take inventory.** Split the Gmail inbox by recipient first: mail to the user directly, and mail to each group. A group rewrites the From line to its own address, so grouping by sender alone merges everything sent to it into one stream. The user picks which part to start on. Within a part, group by sender, then by kind of mail. Once every stream is found, sort them into **sections** of related mail (bank and cards, receipts, newsletters), with every message in exactly one section. Show the user the sections with their counts, and work through one section at a time.
    - `search_threads` may stop returning a page token, so take inventory with repeated searches that each leave out the streams already found (`-from:… -subject:…`) until nothing new turns up. Later searches also leave out streams already decided this run.
    - When Gmail's per-minute limit cuts a read off, wait a minute and retry.
    - Take inventory through the reading route only. Windmill output is logged, so it never carries mail content.
 3. **Decide each stream or category.** Open its mail before describing it: at least the newest message, and one of each kind when the mail is mixed. Pull out any message that needs the user (an access request, a bounce to a dead address, a new app connected to an account, a notice from a team they've left) as a **follow-up** before deciding the rest. Give a one-sentence gist, the rule that matches, and a recommendation for the backlog and for future mail. Act only on the user's yes.
-4. **Act on the backlog right away**, except where the stream is being filtered: the batch archives that mail along with creating its filter.
-5. **Keep the running filter list.** A yes to filtering adds the stream's filter to the list once its dry run passes (see Filters).
-6. **Finish** when every stream has a decision or the user says stop. Either way, run the batch, then give a short summary: streams decided, mail archived, unsubscribes, tasks, filters created, and the follow-ups noticed. Offer each follow-up as a Todoist Inbox task, added only on the user's yes, worded and captured as `todoist-inbox-management` says and reached as the `todoist-access` rule says. Then record the run's settled preferences (see Preferences in memory).
+4. **Keep a running list.** A yes adds that stream's changes to the list: archiving, spam, labels, tasks, unsubscribes, and its filter once the filter's dry run passes (see Filters). Hold every change until the batch, and go straight on to the next stream.
+5. **Run the batch at the end of each section** (see The batch). The section is finished when every entry on the list is done or reported as failed.
+6. **Finish** when every stream has a decision or the user says stop. Either way, run the batch for anything still on the list, then give a short summary: streams decided, mail archived, unsubscribes, tasks, filters created, and the follow-ups noticed. Offer each follow-up as a Todoist Inbox task, added only on the user's yes, worded and captured as `todoist-inbox-management` says and reached as the `todoist-access` rule says. Then record the run's settled preferences (see Preferences in memory).
 
 ### The batch
 
-Show the whole filter list in the reply itself. For each filter, give the exact query, its label if it has one, whether it skips the inbox, and what it matches: the dry-run count, the all-mail count, and the matching subjects grouped by kind. Then name the same sender's mail it leaves alone. Leave patient details out of the subjects. Mark a query that matches no mail at all as untested.
+A batch is one run of the running list. Show the whole list in the reply itself: what gets archived, labelled, unsubscribed or added to Todoist, and every filter. For each filter, give the exact query, its label if it has one, whether it skips the inbox, and what it matches: the dry-run count, the all-mail count, and the matching subjects grouped by kind. Then name the same sender's mail it leaves alone. Leave patient details out of the subjects. Mark a query that matches no mail at all as untested.
 
-Propose filters freely, but create one only after the user approves its exact query and action. A yes to a stream in step 3 puts its filter on the list; it doesn't approve creating it. If a filter changes after approval, show the new version and ask again. A run with nobody to ask ends with the proposed list. On one approval of that list:
+Propose filters freely, but create one only after the user approves its exact query and action. If a filter changes after approval, show the new version and ask again. A run with nobody to ask ends with the proposed list. On one approval of that list, make its changes. For the filters:
 
 - **Windmill or `gws`**: create each filter and archive the mail already in the Gmail inbox that matches it. Mail that reached the inbox is mail the filter would have caught.
 - **Todoist task**: add one Todoist Inbox task for the user to create the filters, with every query and action in its description.
