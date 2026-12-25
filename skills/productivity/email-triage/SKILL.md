@@ -22,7 +22,7 @@ Each run covers one account: the one the user names, or ask which. The account a
 | Account | Read, label, archive, spam | Filters |
 |---|---|---|
 | Work, any surface | Gmail connector | Windmill; the Todoist task when no Windmill connection is in the session |
-| Personal, in Claude Code | `gws` | `gws` |
+| Personal, in Claude Code | `gws` | The `gmail-filters` skill |
 | Personal, outside Claude Code | Gmail connector | Todoist task |
 
 The work account is `jake.demarest-mays@solace.health`, and its mail also arrives addressed to the alias `jakedemarest-mays@solace.health`. The personal account is `jake@demarest-mays.com`. Mail sent to the user's other addresses lands there too, so whatever is in that Gmail inbox counts as mail to the user directly, whichever address it was sent to. When that address changes the decision (a storage warning for it, a recovery-email copy of another account's alert), name it.
@@ -30,10 +30,10 @@ The work account is `jake.demarest-mays@solace.health`, and its mail also arrive
 Before the first stream, confirm the route:
 
 - **Gmail connector**: check that inbox mail is addressed to the account you are triaging or one of its aliases. A connector signed in to the other account means stop and say so.
-- **`gws`**: `gws auth status` must show credentials, and `gws gmail users settings filters list --params '{"userId":"me"}'` must succeed. If either fails, say the personal account can't be reached on this machine and stop. Listing filters works without permission to create them, so also check that the `scopes` in `gws auth status` include `gmail.settings.basic`. If only that is missing, say so before starting: the run can go on, but its filters wait until the user signs in with it. Setting `gws` up is the user's job.
+- **`gws`**: `gws auth status` must show credentials, and `gws gmail users settings filters list --params '{"userId":"me"}'` must succeed. If either fails, say the personal account can't be reached on this machine and stop. Listing filters works without permission to create them, so also check that the `scopes` in `gws auth status` include `gmail.settings.basic`. If only that is missing, say so before starting: the run can go on, but its filters wait until the user signs in with it. Setting `gws` up is the user's job. Then load `gmail-filters` and do its setup.
 - **Windmill**: workspace `engineering`, Google resource `$res:u/JakeDemarestMays/unencumbered_solace_google`. The deployed script `u/JakeDemarestMays/gmail_filter_and_archive` creates filters, and retries Gmail's rate limits itself.
 
-With `gws`, list with `gws gmail users messages list`, read with `gws gmail +read`, change labels with `gws gmail users messages batchModify`, and create filters with `gws gmail users settings filters create`. Use `--help` on each one for its flags. Archive means removing `INBOX`; spam means adding `SPAM` and removing `INBOX`.
+With `gws`, list with `gws gmail users messages list`, read with `gws gmail +read`, and change labels with `gws gmail users messages batchModify`. Use `--help` on each one for its flags. Archive means removing `INBOX`; spam means adding `SPAM` and removing `INBOX`.
 
 ## Preferences in memory
 
@@ -62,7 +62,7 @@ A batch is one run of the running list. Show the whole list in the reply itself:
 
 Propose filters freely, but create one only after the user approves its exact query and action. If a filter changes after approval, show the new version and ask again. A run with nobody to ask ends with the proposed list. On one approval of that list, make its changes. For the filters:
 
-- **Windmill or `gws`**: create each filter and archive the mail already in the Gmail inbox that matches it. Mail that reached the inbox is mail the filter would have caught.
+- **Windmill or `gmail-filters`**: create each filter and archive the mail already in the Gmail inbox that matches it. Mail that reached the inbox is mail the filter would have caught.
 - **Todoist task**: add one Todoist Inbox task for the user to create the filters, with every query and action in its description.
 
 ## Standing questions
@@ -107,9 +107,9 @@ A meantime filter matches the source as it is today, so it stops matching once t
 
 A filter skips the inbox and leaves mail unread, except where rule 2 keeps mail in the inbox.
 
-- **Existing filters**: the live list (`gws gmail users settings filters list`) is the reference, so keep no copy of it. A stream that an existing filter already handles gets no new filter. When an existing filter is wrong or too narrow, propose replacing it. Where the route can't list filters, say in the batch that this check was skipped.
+- **Existing filters**: on the personal account in Claude Code, the list that `gmail-filters` manages is the reference. Elsewhere it's Gmail's own list, so keep no copy of it. A stream that an existing filter already handles gets no new filter. When an existing filter is wrong or too narrow, propose replacing it. Where the route can't list filters, say in the batch that this check was skipped.
 - **Protected mail**: a filter on mail to the user directly never takes these out of the inbox: codes, redemption steps or other unique details; security or fraud alerts; account changes (a cancellation, a declined payment, a changed setting); and personal mail or support replies.
-- **Label**: on the personal account a filter adds a label only when the user has named one for that mail, and `Security` is the only one so far. On the work account every filter adds one, named for the source, nested under the group's label for group mail (`Team/Acme`, or `Acme` for mail to the user directly). Use an existing label before creating a new one, so a second stream from the same source lands where the first one did.
+- **Label**: on the personal account a filter adds the label for its kind of mail: `Security`, which keeps mail in the inbox, or `Filtered/<Kind>`, such as `Filtered/Receipts`, for mail that skips it. On the work account every filter adds one, named for the source, nested under the group's label for group mail (`Team/Acme`, or `Acme` for mail to the user directly). Use an existing label before creating a new one, so a second stream from the same source lands where the first one did.
 - **One company, one kind of mail**: Netflix sign-in codes and Spotify sign-in codes are two filters, so the user can check or change either alone. Two addresses the same company sends that mail from share one.
 - **Query**: as narrow as it can be and still catch the next message of its kind. Use the exact sender address plus the subject words those messages share. Match a domain only when the sender's address changes with every message, as Anthropic's security alerts do. Group mail needs `to:<group>` plus subject or body terms, since its From line is the group's own address.
 - **Dry run**: count the Gmail inbox mail the query matches. With Windmill, run the script with `dry_run: true`; its output holds counts only.
