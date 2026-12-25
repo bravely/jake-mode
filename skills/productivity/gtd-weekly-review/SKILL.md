@@ -60,19 +60,7 @@ After physical sweep:
 - Ask: "Any other capture points? Email inbox, browser tabs, Slack, voice memos?"
 - Add anything dictated as tasks to the Todoist Inbox.
 
-Then process the Todoist Inbox:
-- Pull all tasks currently in the Inbox.
-- If empty: note it and move on.
-- If not empty: present tasks in batches of 3-5 and help triage each:
-  - **Do it** (under 2 min — user handles it, you mark complete)
-  - **Defer it** (schedule it or move to a project)
-  - **Delegate it** (add the Waiting For label; optionally set a follow-up date)
-  - **Someday/Maybe** (move to Someday/Maybe project)
-  - **Delete it** (mark complete, or note that the user should delete it)
-
-When triaging, don't suggest creating a new project for a task unless the user explicitly asks for one. If a task seems related to an existing project, you can ask — but default to keeping it as a standalone task or filing it into something that already exists.
-
-Work through the full Inbox before moving on.
+Then process the Todoist Inbox with `process-todoist-inbox`, before moving on.
 
 ---
 
