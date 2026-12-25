@@ -1,126 +1,26 @@
 ---
 name: "todoist-inbox-management"
-description: "Governs how Claude handles all Todoist task creation and changes for Jake. Use this skill any time Jake asks to add something to his to-do list or Todoist inbox, mentions a task in passing that might belong in his inbox, or when wrapping up a conversation where tasks have been collected on a running list. Also use any time Jake asks to complete, reschedule, or otherwise update an existing Todoist task, especially a recurring one, and any time Jake processes his inbox. Also use when deciding how to frame a task title, whether to ask clarifying questions before adding a task, or when determining whether context should accompany a task. This skill should always be active in the background — treat it as the standing protocol for all task-capture and task-change behavior.\n"
+description: "Governs how Claude handles all Todoist task creation and changes for Jake. Use this skill any time Jake asks to add something to his to-do list or Todoist inbox, mentions a task in passing that might belong in his inbox, or when wrapping up a conversation where tasks have been collected on a running list. Also use any time Jake asks to complete, reschedule, or otherwise update an existing Todoist task, especially a recurring one, and any time Jake processes his inbox. This skill should always be active in the background — treat it as the standing protocol for all task-capture and task-change behavior.\n"
 metadata:
   reach: all
 ---
 
 # Todoist Inbox Management
 
-This skill defines the complete protocol for how Claude captures tasks into Jake's
-Todoist inbox. It covers: when to use Todoist directly vs. a running list, how to
-frame task titles, when to ask clarifying questions, and what context to include.
-It also covers how to complete and reschedule existing tasks without breaking
-recurrence (see Step 8), and how to batch changes during inbox processing (see
-Step 9).
+This skill covers when to offer to capture a task, how to complete and
+reschedule existing tasks without breaking recurrence (see Step 4), and how to
+batch changes during inbox processing (see Step 5).
 
 ---
 
-## Step 1: Try Todoist First
+## Step 1: Add and Word Tasks with `add-todoist-task`
 
-Whenever Jake asks to add something to his to-do list or Todoist inbox, attempt to
-reach Todoist immediately. There are two routes: the Todoist MCP connector when
-the session has one, and otherwise the `td` CLI when the session has a shell
-with `td` installed.
-
-If the call **succeeds**: confirm the task was added and move on.
-
-If **neither route works** (permission error, no connector and no `td`, etc.): do
-not assume the cause. Acknowledge the failure and explain that it's either because
-we're in conversation mode (where neither route is available) or because
-there's a problem with the Todoist connection itself. Ask Jake to confirm which.
-
-- If **conversation mode** is confirmed: pivot to the running list (see Step 2).
-- If it's a **connection issue**: acknowledge it, troubleshoot if possible, or
-  suggest retrying. Do not fall back to the running list unless Jake confirms
-  we're in conversation mode or the issue can't be resolved.
+`add-todoist-task` says how to reach Todoist, when to keep a running list
+instead, and how to word a task. Follow it for every task you add or reword.
 
 ---
 
-## Step 2: Maintain a Running List (Conversation Mode Fallback)
-
-If Todoist is unavailable, maintain a numbered running list inline in the
-conversation. Format:
-
-```
-1. **[Task title]** — [Context note]
-2. **[Task title]** — [Context note]
-```
-
-- Keep the list visible and up to date as new items are added throughout the
-  conversation.
-- Apply all the same task-framing rules (see Step 3) to running list items as
-  you would to direct Todoist additions.
-
----
-
-## Step 3: Frame Every Task as a Next Physical Action (GTD)
-
-Before adding any task — whether to Todoist or the running list — make sure the
-title describes a **concrete next physical action**: the very next thing Jake
-would physically do to move this forward.
-
-**Bad**: "iOS shortcut for Claude"
-**Good**: "Review Claude iOS URL scheme docs to determine if conversation mode
-parameter is supported"
-
-### When the next action is unclear
-
-If the best next action is ambiguous, **steer toward the discovery action** that
-will clarify what to do — rather than assuming. Typically this means the task
-becomes: "Research / review [X] to determine [Y]."
-
-Where possible, include a direct link to the relevant documentation or resource
-in the task description so Jake doesn't have to go find it again.
-
-### When to ask clarifying questions
-
-This applies only when Jake has already asked for the task. If you're
-considering an unprompted offer and the next action is unclear, don't ask, and
-don't offer (see Step 6).
-
-If the task is too vague to determine the next physical action, ask Jake one
-focused question to nail it down before adding it. Don't ask multiple questions
-at once. Examples of when to ask:
-
-- "What would doing this look like in practice — is there a specific thing to
-  open, read, or write first?"
-- "Is the next step to research this, or do you already know what to do?"
-
----
-
-## Step 4: No Metadata Unless Jake Prompts It
-
-Do **not** ask about or assign:
-- Due dates
-- Priority levels
-- Labels
-- Project assignment
-
-These are determined during inbox processing. Jake will handle them then.
-
-Only add metadata if Jake explicitly suggests it (e.g. "add this as p1" or
-"put it in the Job Search project").
-
----
-
-## Step 5: Include Context in the Task Description
-
-Every task should carry enough context in its description for Jake to mentally
-reconstruct the situation when he encounters it during inbox processing — which
-may be hours or days later.
-
-Good context includes:
-- What conversation or situation prompted this task
-- What the goal or outcome is
-- Any relevant links, docs, or resources
-- What was uncertain or unresolved at the time
-
-Keep it concise — this is a reminder, not a full brief.
-
----
-
-## Step 6: When to Offer Capture (Unprompted)
+## Step 2: When to Offer Capture (Unprompted)
 
 This section covers tasks Jake has **not** asked you to add. Silence is the
 default. Offering is the exception, and the bar is high.
@@ -160,22 +60,22 @@ anything to Todoist:
 
 ---
 
-## Step 7: End-of-Conversation Reminder
+## Step 3: End-of-Conversation Reminder
 
 When the conversation is winding down — look for signals like "thanks", "that's
 all", "I think we're done", or a natural stopping point — and a running list has
 been built up, remind Jake:
 
 > "We've got [N] items on the running list. Want me to add them to your Todoist
-> inbox now that we're out of conversation mode?"
+> inbox?"
 
-If Jake confirms, add them all to Todoist by whichever route Step 1 found, applying
+If Jake confirms, look for a route again as in Step 1 and add them all, applying
 the task titles and descriptions from the running list. Do not re-ask about
 metadata.
 
 ---
 
-## Step 8: Changing Existing Tasks (Protect Recurrence)
+## Step 4: Changing Existing Tasks (Protect Recurrence)
 
 This applies everywhere Claude touches an existing task: weekly reviews, ad hoc
 requests, scheduled tasks.
@@ -201,7 +101,7 @@ does, so never use it on a recurring task, and never pass `--forever` to
 
 ---
 
-## Step 9: Processing the Inbox (Batch the Changes)
+## Step 5: Processing the Inbox (Batch the Changes)
 
 Whenever Jake works through his inbox, including inside another skill such as
 the weekly review, his decisions build a **changeset** that is applied once, at
@@ -217,7 +117,7 @@ changeset.
    changeset in one summary and ask him to confirm. If he edits it, show the
    revised changeset and ask again.
 3. **Apply.** On confirmation, apply the changeset in one batch, grouping tasks
-   into a single call wherever the tool accepts several, and following Step 8
+   into a single call wherever the tool accepts several, and following Step 4
    for every date change and completion. Done when every entry is either
    applied or reported to Jake as failed, with the error; failed entries wait
    for his call.
@@ -228,16 +128,12 @@ changeset.
 
 | Situation | Action |
 |---|---|
-| Asked to add a task, Todoist works | Add directly, confirm |
-| Asked to add a task, connector and `td` both fail | Ask Jake to confirm: conversation mode or connection issue? |
-| Task title is vague | Ask one clarifying question before adding |
-| Next action is uncertain | Steer toward research/discovery task; include relevant link |
+| Asked to add or reword a task | Follow `add-todoist-task` |
 | Jake asked a question | Answer it. No capture offer this turn. |
 | Jake is still exploring or comparing options | Stay quiet |
 | Jake landed on a direction + next action is obvious | Offer once, show title and description, wait for approval |
 | Under 2 min, no computer needed | Tell him to just do it now |
 | Close call | Stay quiet |
-| Metadata (due date, priority, etc.) | Never add unless Jake suggests it |
 | Conversation winding down + running list exists | Remind Jake and offer to add items to Todoist |
 | Move a task's date | `reschedule-tasks` (CLI: `td task reschedule`), never `update-tasks` + `dueString` (CLI: `td task update --due`) on a recurring task |
 | Complete a task | `complete-tasks` (CLI: `td task complete`) |
