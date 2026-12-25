@@ -24,15 +24,31 @@ _Avoid_: Plugin skill (dotfiles' term for a skill someone else wrote that arrive
 Making a skill or rule visible to Claude Code by linking it from where it lives into the harness's own directories.
 _Avoid_: Installing (that is what happens to a plugin)
 
-## Inboxes
+## Accounts
 
-**Work account**:
-My Solace Gmail account.
-_Avoid_: Work email, Solace inbox
+**Solace account**:
+My Google account at Solace, my employer.
+_Avoid_: Work account, work email, Solace inbox
 
 **Personal account**:
-My own-domain Gmail account, kept apart from the work account.
+My own-domain Google account, the one I use day to day, kept apart from the Solace account.
 _Avoid_: Home email, personal inbox
+
+**Legacy account**:
+My old consumer Gmail account, kept for what only a consumer Google account can have, such as Google's AI plans.
+_Avoid_: Gmail account, consumer account
+
+## Review panels
+
+**Outside seat**:
+A seat on a pstack review panel filled by a model from a vendor other than Anthropic, run through that vendor's own command-line agent and paid for by my subscription with that vendor.
+_Avoid_: External model, non-Claude agent
+
+**Eligible repo**:
+A repo whose owner I've allowed to send code to outside seats. Any other repo, including one with no owner to check, gets an all-Claude panel.
+_Avoid_: Allowed repo, personal repo
+
+## Inboxes
 
 **Gmail inbox**:
 The mail sitting in the `INBOX` label of one of my Gmail accounts, waiting for a decision. Email triage works through it.

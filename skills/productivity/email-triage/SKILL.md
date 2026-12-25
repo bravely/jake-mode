@@ -1,6 +1,6 @@
 ---
 name: email-triage
-description: "Gmail inbox triage for the user's work or personal account: go stream by stream, deciding what happens to the mail already there and to future mail (archive, filter, unsubscribe, task, spam, or leave alone), then apply the approved changes in batches. Use when the user asks to clean up, triage, process or review their email or Gmail inbox."
+description: "Gmail inbox triage for the user's Solace or personal account: go stream by stream, deciding what happens to the mail already there and to future mail (archive, filter, unsubscribe, task, spam, or leave alone), then apply the approved changes in batches. Use when the user asks to clean up, triage, process or review their email or Gmail inbox."
 metadata:
   reach: all
   experimental: true
@@ -21,11 +21,11 @@ Each run covers one account: the one the user names, or ask which. The account a
 
 | Account | Read, label, archive, spam | Filters |
 |---|---|---|
-| Work, any surface | Gmail connector | Windmill; the Todoist task when no Windmill connection is in the session |
+| Solace, any surface | Gmail connector | Windmill; the Todoist task when no Windmill connection is in the session |
 | Personal, in Claude Code | `gws` | The `gmail-filters` skill |
 | Personal, outside Claude Code | Gmail connector | Todoist task |
 
-The work account is `jake.demarest-mays@solace.health`, and its mail also arrives addressed to the alias `jakedemarest-mays@solace.health`. The personal account is `jake@demarest-mays.com`. Mail sent to the user's other addresses lands there too, so whatever is in that Gmail inbox counts as mail to the user directly, whichever address it was sent to. When that address changes the decision (a storage warning for it, a recovery-email copy of another account's alert), name it.
+The Solace account is `jake.demarest-mays@solace.health`, and its mail also arrives addressed to the alias `jakedemarest-mays@solace.health`. The personal account is `jake@demarest-mays.com`. Mail sent to the user's other addresses lands there too, so whatever is in that Gmail inbox counts as mail to the user directly, whichever address it was sent to. When that address changes the decision (a storage warning for it, a recovery-email copy of another account's alert), name it.
 
 Before the first stream, confirm the route:
 
@@ -79,7 +79,7 @@ Ask each once, when its case first comes up, and record the answer as a preferen
 Check the rules in this order. The first one that matches gives the default for both decisions.
 
 1. **Spam or impersonation.** Backlog: spam. Future: nothing.
-2. **Alerts about the user's own accounts** (bank and card alerts, fraud, sign-ins, devices, passwords). Future: never filtered out of the inbox. Security notices (sign-ins, devices, passwords) get a filter that adds the `Security` label and keeps them in the inbox; on the work account, only Google's do. Bank and card alerts get no filter. Backlog: group the alerts about the same event, ask about each, and archive the ones the user says to.
+2. **Alerts about the user's own accounts** (bank and card alerts, fraud, sign-ins, devices, passwords). Future: never filtered out of the inbox. Security notices (sign-ins, devices, passwords) get a filter that adds the `Security` label and keeps them in the inbox; on the Solace account, only Google's do. Bank and card alerts get no filter. Backlog: group the alerts about the same event, ask about each, and archive the ones the user says to.
 3. **Group mail that isn't the user's job.** Backlog: archive. Future: filter by kind into labels under the group's label. That covers alerts for shared team accounts and mail from outside senders (a `to:<group> -from:<company domain>` filter into an "inbound external" label).
 4. **People and communities the user follows** (Hachyderm, Patreon, Stack Exchange, newsletters they chose). Leave alone.
 5. **Needs action later.** Add a Todoist Inbox task, then archive the backlog. Future: nothing.
@@ -109,7 +109,7 @@ A filter skips the inbox and leaves mail unread, except where rule 2 keeps mail 
 
 - **Existing filters**: on the personal account in Claude Code, the list that `gmail-filters` manages is the reference. Elsewhere it's Gmail's own list, so keep no copy of it. A stream that an existing filter already handles gets no new filter. When an existing filter is wrong or too narrow, propose replacing it. Where the route can't list filters, say in the batch that this check was skipped.
 - **Protected mail**: a filter on mail to the user directly never takes these out of the inbox: codes, redemption steps or other unique details; security or fraud alerts; account changes (a cancellation, a declined payment, a changed setting); and personal mail or support replies.
-- **Label**: on the personal account a filter adds the label for its kind of mail: `Security`, which keeps mail in the inbox, or `Filtered/<Kind>`, such as `Filtered/Receipts`, for mail that skips it. On the work account every filter adds one, named for the source, nested under the group's label for group mail (`Team/Acme`, or `Acme` for mail to the user directly). Use an existing label before creating a new one, so a second stream from the same source lands where the first one did.
+- **Label**: on the personal account a filter adds the label for its kind of mail: `Security`, which keeps mail in the inbox, or `Filtered/<Kind>`, such as `Filtered/Receipts`, for mail that skips it. On the Solace account every filter adds one, named for the source, nested under the group's label for group mail (`Team/Acme`, or `Acme` for mail to the user directly). Use an existing label before creating a new one, so a second stream from the same source lands where the first one did.
 - **One company, one kind of mail**: Netflix sign-in codes and Spotify sign-in codes are two filters, so the user can check or change either alone. Two addresses the same company sends that mail from share one.
 - **Query**: as narrow as it can be and still catch the next message of its kind. Use the exact sender address plus the subject words those messages share. Match a domain only when the sender's address changes with every message, as Anthropic's security alerts do. Group mail needs `to:<group>` plus subject or body terms, since its From line is the group's own address.
 - **Dry run**: count the Gmail inbox mail the query matches. With Windmill, run the script with `dry_run: true`; its output holds counts only.
@@ -117,4 +117,4 @@ A filter skips the inbox and leaves mail unread, except where rule 2 keeps mail 
 
 In the batch, the Windmill script takes `filter_query`, `label_name`, `skip_inbox` (false only for security alerts), `mark_read: false` and `dry_run: false`.
 
-To replace a filter on the work account, create the new one first, then delete the old one with the draft script `u/JakeDemarestMays/gmail_filter_delete`, run as a Windmill test run. It deletes only a filter whose query matches exactly, and only when exactly one does. Run it with `dry_run: true` first.
+To replace a filter on the Solace account, create the new one first, then delete the old one with the draft script `u/JakeDemarestMays/gmail_filter_delete`, run as a Windmill test run. It deletes only a filter whose query matches exactly, and only when exactly one does. Run it with `dry_run: true` first.
