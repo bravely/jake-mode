@@ -7,7 +7,7 @@ metadata:
 
 # Process the Todoist Inbox
 
-Todoist stays read-only until the batch at the end. `add-todoist-task` says how
+Todoist stays read-only until the batch at the end. `todoist-access` says how
 to reach it.
 
 1. **Take the top item**, and say how many are left.

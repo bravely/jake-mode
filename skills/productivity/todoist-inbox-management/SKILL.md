@@ -15,8 +15,9 @@ through the Todoist Inbox, use `process-todoist-inbox`.
 
 ## Step 1: Add and Word Tasks with `add-todoist-task`
 
-`add-todoist-task` says how to reach Todoist, when to keep a running list
-instead, and how to word a task. Follow it for every task you add or reword.
+`add-todoist-task` says how to word a task. Follow it for every task you add or
+reword. `todoist-access` says how to reach Todoist and when to keep a running
+list instead. Follow it before any Todoist work, lookups and changes included.
 
 ---
 

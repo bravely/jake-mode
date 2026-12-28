@@ -19,7 +19,7 @@ attention, so spend that only on judgement:
 - **Changes wait on a running list.** At the end of each step, read it back, get
   one yes, and apply it. New tasks go into the Inbox as they come up.
 
-`add-todoist-task` says how to reach Todoist, and `refine-task` how contexts and
+`todoist-access` says how to reach Todoist, and `refine-task` how contexts and
 projects are set up there.
 
 ## 1. Open
