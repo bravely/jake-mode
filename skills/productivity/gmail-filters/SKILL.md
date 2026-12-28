@@ -24,12 +24,15 @@ To find out why an email skipped the inbox, steps 1 to 3 are enough.
 
 The Filters section of `email-triage` decides what a filter may match and which label it adds. In the list:
 
-- **Kind** is one of these five, added to the list the first time it's needed. Ask the user before using another.
+- **Kind** is one of these eight. Ask the user before adding another.
   - Security: sign-ins, codes and account changes. Its filters use `action: keep`.
   - Receipts: payments, orders and transfers.
   - Statements: periodic statements and reports.
   - Promos: marketing.
-  - Policy updates: terms and privacy notices.
+  - Policy updates: terms and privacy notices. One filter already covers the usual wording from any company.
+  - Notices: other routine alerts that need nothing from the user.
+  - Newsletters: writing the user chose to follow. Its label is `Newsletters`.
+  - Senders: rules about one person or address, such as a block or a never-spam. It has no label.
 - **Name** is the company and the mail, such as "Netflix sign-in codes".
 - **Why** is the user's reason in one sentence, or what they asked for when they gave none.
 - **Trash** takes the user's own yes to trashing this filter's mail. Otherwise the filter archives.
@@ -57,7 +60,7 @@ Find the email's id in Gmail, then run `why <email id>`. Give the user the filte
 
 ## Clean up
 
-Imported filters sit under `Unsorted` with generated names. Work through one kind at a time, as a section of a running list. Recommend one of these for every filter:
+`adopt` puts filters under `Unsorted` with generated names. Work through one kind at a time, as a section of a running list. Recommend one of these for every filter:
 
 - **Move** it to its kind, with a real name, reason and examples. It gains the kind's label, on new mail only, because Gmail can't tell older filtered mail from mail the user archived by hand.
 - **Split** one that covers several companies.
