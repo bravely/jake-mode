@@ -1,7 +1,7 @@
-# Remind me to paste the Claude.ai preferences into each Claude account.
+# Remind me to paste the Claude.ai Instructions into each Claude account.
 #
-# claude.ai has no API for a profile's personal preferences, so
-# claude-ai/preferences.md reaches chat only by a paste into each account,
+# claude.ai has no API for an account's Instructions, so
+# claude-ai/instructions.md reaches chat only by a paste into each account,
 # personal and work. When a merge to main changes that file, this puts one
 # Todoist Inbox task per account, each linking the file as merged.
 #
@@ -17,7 +17,7 @@ name: claude-ai-reminder
 on:
   push:
     branches: [main]
-    paths: [claude-ai/preferences.md]
+    paths: [claude-ai/instructions.md]
 
 permissions:
   contents: read

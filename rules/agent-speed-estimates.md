@@ -6,3 +6,5 @@ Effort intuitions come from humans doing the work, and they run far too high for
 - **When I ask how long something will take, estimate the agent's working time.** Break the task into its work items and give each one in minutes.
 - **Count the parts that don't speed up separately:** CI runs, my review, waiting on another person, a deploy. Name each one with its own time, so they don't inflate the agent's minutes.
 - **Recheck any estimate that comes out in hours.** It is almost always a human's estimate. If it still comes out in hours after the recheck, say what makes it that long.
+
+When you edit this rule, update its chat version in jake-mode's `claude-ai/instructions.md` too.
