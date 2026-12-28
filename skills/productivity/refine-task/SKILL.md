@@ -46,5 +46,5 @@ Show the finished task, and save it when Jake says yes. If he's going through
 several, hold it for the batch instead.
 
 Labels and descriptions are replaced whole on an update, so send back the ones
-already there along with the new ones. `add-todoist-task` says how to reach
+already there along with the new ones. `todoist-access` says how to reach
 Todoist, and `todoist-inbox-management` how to change a recurring task.
