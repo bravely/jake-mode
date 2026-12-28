@@ -45,7 +45,7 @@ A seat on a pstack review panel filled by a model from a vendor other than Anthr
 _Avoid_: External model, non-Claude agent
 
 **Eligible repo**:
-A repo whose owner I've allowed to send code to outside seats. Any other repo, including one with no owner to check, gets an all-Claude panel.
+A GitHub repo whose code may go to outside seats, because it is public, because it has an open source license, or because I've allowed its owner. Any other repo, including one with no GitHub origin, gets an all-Claude panel.
 _Avoid_: Allowed repo, personal repo
 
 ## Inboxes
