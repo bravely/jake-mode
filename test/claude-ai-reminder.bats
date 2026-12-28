@@ -35,10 +35,10 @@ body() { cat "$REQUESTS/$1.body"; }
 # line does not fail the test under bash 3.2, which macOS ships.
 contains() { [[ "$1" == *"$2"* ]] || return 1; }
 
-@test "creates an Inbox task to paste the preferences into the personal account" {
+@test "creates an Inbox task to paste the Instructions into the personal account" {
   run remind
   [ "$status" -eq 0 ]
-  [ "$(body 1 | jq -r .content)" = "Paste the updated Claude.ai preferences into the personal Claude account" ]
+  [ "$(body 1 | jq -r .content)" = "Paste the updated Claude.ai Instructions into the personal Claude account" ]
   [ "$(body 1 | jq -r .project_id)" = null ]
   grep -qx 'https://api.todoist.com/api/v1/tasks' "$REQUESTS/1"
   grep -qx 'Authorization: Bearer test-token' "$REQUESTS/1"
@@ -47,15 +47,22 @@ contains() { [[ "$1" == *"$2"* ]] || return 1; }
 @test "creates a second task for the work account" {
   run remind
   [ "$status" -eq 0 ]
-  [ "$(body 2 | jq -r .content)" = "Paste the updated Claude.ai preferences into the work Claude account" ]
+  [ "$(body 2 | jq -r .content)" = "Paste the updated Claude.ai Instructions into the work Claude account" ]
   [ ! -e "$REQUESTS/3" ]
 }
 
-@test "each description links the preferences file at the merged commit" {
+@test "each description links the Instructions file at the merged commit" {
   run remind
   [ "$status" -eq 0 ]
-  contains "$(body 1 | jq -r .description)" https://github.com/someone/jake-mode/blob/abc123/claude-ai/preferences.md
-  contains "$(body 2 | jq -r .description)" https://github.com/someone/jake-mode/blob/abc123/claude-ai/preferences.md
+  contains "$(body 1 | jq -r .description)" https://github.com/someone/jake-mode/blob/abc123/claude-ai/instructions.md
+  contains "$(body 2 | jq -r .description)" https://github.com/someone/jake-mode/blob/abc123/claude-ai/instructions.md
+}
+
+@test "each description names the settings page and field to paste into" {
+  run remind
+  [ "$status" -eq 0 ]
+  contains "$(body 1 | jq -r .description)" "open Settings > Your Claude and replace the Instructions"
+  contains "$(body 2 | jq -r .description)" "open Settings > Your Claude and replace the Instructions"
 }
 
 @test "without a token it fails before sending anything" {
