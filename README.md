@@ -196,6 +196,7 @@ not own.
 | `skills/planning/` | The multi-phase plan skeleton and its playbooks |
 | `skills/verification/` | Proving a claim, driving a real app, generating per-project verify skills |
 | `skills/delivery/` | Stacked execution, and the pull-request lifecycle (review guides, addressing review) |
+| `skills/coding/` | Coding conventions that apply to one library or kind of code |
 | `skills/hygiene/` | Cleanup passes |
 | `skills/meta/` | Skills about this library itself |
 | `skills/productivity/` | Personal productivity: task capture in Todoist, the GTD weekly review and retro, call notes, scheduling availability |
