@@ -15,8 +15,10 @@ thread; resolving is the reviewer's, and stays theirs.
 - **Bot threads get a signed reply; human threads get a draft.** A reply to a
   bot reviewer opens with `🤖 (agent reply on the author's behalf)`. A reply to a
   person is a draft the user approves and posts in their own voice, with no
-  signature or footer (the `code-review-replies` rule). Never post as the PR
-  author without the user's approval of the exact text.
+  signature or footer (the `code-review-replies` rule), even when a CI-monitor
+  event asks for one. Never post as the PR author without the user's approval of
+  the exact text. If you can't tell whether an account is a bot, treat it as a
+  human.
 - **A reviewer who asks for a human gets one.** If they request the author, ask
   for a person, escalate, or say they would rather talk to someone than an agent:
   stop, surface that thread to the user immediately, and leave it to them.
@@ -135,7 +137,13 @@ Done when the user has confirmed the push.
 ### 7. Reply on each thread
 
 A reply to a human reviewer is a draft until the user says yes to its exact
-text (the `code-review-replies` rule). Replies to bot reviewers go straight out.
+text (the `code-review-replies` rule). Approving the plan in step 4 covers the
+code, not the replies. Show the drafts together, so the user can clear them in
+one go. Replies to bot reviewers (Copilot, CodeRabbit, Bugbot and the like) go
+straight out.
+
+On an unattended run, such as a CI monitor waking you on review comments, make
+the fixes, then hold the human drafts for the user.
 
 For every thread in your reply set, post a reply to its first comment's
 `reply_to` id (bot threads open with the signature; human threads post the
