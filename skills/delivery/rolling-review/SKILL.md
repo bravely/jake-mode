@@ -20,7 +20,7 @@ A builder agent's brief covers this PR alone, so the PR comes back before the ne
 ## 3. Open its review
 
 1. Put the PR's bookmark on its top rev.
-2. Start a skepsis from the bookmark below it, or trunk, to its own bookmark, with the `--send` option from the `cli-tools` rule.
+2. Start a skepsis from the bookmark below it, or trunk, to its own bookmark, with the `--send` option and the `Skepsis:` description from the `cli-tools` rule.
 3. Send the user the link and a sentence or two on what the PR does.
 
 Done when the user has the link. Go back to step 2 while any PR is unbuilt.
