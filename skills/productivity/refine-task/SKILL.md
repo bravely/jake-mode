@@ -20,7 +20,8 @@ Prod Jake until the task is **refined**, which means it passes every check:
 - **Place**: one context (Home, Work, Office, Outside, Agenda or Calls) and a
   slot in it, such as "above X", since each context is in strict order. An
   Agenda task has the person's label.
-- **AI**: `do with AI` is on it if AI could do most of the work.
+- **AI**: you've made the AI call (below), and `do with AI` is on it if the call
+  is yes.
 
 If it takes under two minutes, Jake does it now instead.
 
@@ -58,6 +59,24 @@ title that already passes the stranger test, with an obvious done, needs none.
 Then fill in the other checks from what he said, ask for what only he knows, and
 show him the refined task. Better wrong than vague: he can correct a specific
 step.
+
+## The AI call
+
+Decide whether AI could do most of the work. Make the call yourself, on every
+task and every step of a project, including ones that needed no questions.
+
+**The test:** picture an agent with Jake's repos, browser and connected accounts.
+Could it reach done while he only starts it, answers questions and approves the
+result?
+
+- **Yes**: searching and comparing, reading or changing code, pulling a list out
+  of an account, a first draft, talking a decision through.
+- **No**: it takes his hands, his presence, or an opinion only he has, or
+  he says he wants to do it himself.
+
+If the call depends on something only Jake knows, such as whether an agent can
+reach the data, ask him. Show each call with its reason when you show the refined
+task: "AI: yes. It finds three specialists, you pick one."
 
 ## Projects
 

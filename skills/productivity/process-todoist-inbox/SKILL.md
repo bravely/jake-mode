@@ -22,9 +22,9 @@ to reach it.
    - **Someday**: move it to Someday/Maybe as it is.
 3. **Refine it** with `refine-task`, prodding until every check passes. If it
    takes under two minutes, he does it now, and completing it goes on the list.
-4. **Add the decision to the running list** as old title → new title, and go
-   straight to the next item. If he changes his mind, rewrite that entry. An item
-   he skips stays in the Inbox.
+4. **Add the decision to the running list** as old title → new title, with the AI
+   call for each refined task and step, and go straight to the next item. If he
+   changes his mind, rewrite that entry. An item he skips stays in the Inbox.
 5. **Repeat until the Inbox is empty** or Jake says stop.
 6. **Recheck the list.** Run every check on each task bound for a context, and go
    back to him on any that fails.
