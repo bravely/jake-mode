@@ -1,32 +1,36 @@
 ---
 name: process-todoist-inbox
-description: "Empty Jake's Todoist Inbox with him, one item at a time: trash it, file it, move it to someday, do it now, or refine it. Changes wait on a running list for one yes. Use when Jake wants to process, clear or triage his Todoist Inbox, and for the inbox step of a weekly review."
+description: "Process Jake's Todoist Inbox with him, one item at a time: trash it, file it, move it to someday, or refine it until he could start it. Changes wait on a running list for one yes. Use when Jake wants to process his Todoist Inbox or go through his tasks, and for the inbox step of a weekly review."
 metadata:
   reach: all
 ---
 
 # Process the Todoist Inbox
 
+**Load `refine-task` now, before the first item.** It holds the questions to prod
+Jake with and the checks that make a task **refined**. Only a refined task leaves
+the Inbox for a context, unless Jake moves it unrefined the way that skill
+describes.
+
 Todoist stays read-only until the batch at the end. `todoist-access` says how
 to reach it.
 
 1. **Take the top item**, and say how many are left.
-2. **Can Jake act on it?** If not, suggest one:
+2. **Is he really going to do it?** If not, suggest one:
    - **Trash**: delete it.
    - **Reference**: ask Jake where it should go.
-   - **Someday**: move it to Someday/Maybe. This is also the place for anything
-     he isn't committed to yet, and it needs no refining.
-3. **Under two minutes?** He does it now. When he says it's done, put
-   completing it on the list.
-4. **Otherwise, run `refine-task`** on it.
-5. **Add the decision to the running list**, one entry per item, and go straight
-   to the next. If he changes his mind, rewrite that entry.
-6. **Repeat until the Inbox is empty** or Jake says stop.
-7. **Apply the batch.** Show the whole list, with deletions marked as
-   permanent, and ask for one yes. If he edits it, show it again and ask again.
-   Then apply it all.
-
-If Jake can't answer what an item needs, it stays in the Inbox as it is.
+   - **Someday**: move it to Someday/Maybe as it is.
+3. **Refine it** with `refine-task`, prodding until every check passes. If it
+   takes under two minutes, he does it now, and completing it goes on the list.
+4. **Add the decision to the running list** as old title → new title, and go
+   straight to the next item. If he changes his mind, rewrite that entry. An item
+   he skips stays in the Inbox.
+5. **Repeat until the Inbox is empty** or Jake says stop.
+6. **Recheck the list.** Run every check on each task bound for a context, and go
+   back to him on any that fails.
+7. **Apply the batch.** Show the whole list, with deletions marked as permanent
+   and unrefined tasks marked as unrefined, and ask for one yes. If he edits it,
+   show it again and ask again. Then apply it all.
 
 Finish with what was applied, anything that failed and its error, and each item
-still in the Inbox with what it's missing.
+he skipped.
