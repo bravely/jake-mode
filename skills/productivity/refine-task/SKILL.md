@@ -1,37 +1,63 @@
 ---
 name: refine-task
-description: "Turn one vague Todoist task into one Jake can start: a why, a visible done, a physical title, and a place in one context. Use when Jake wants to refine, clarify or fix a task, for anything tagged needs-refinement, and for each actionable item while processing the Todoist Inbox."
+description: "Refine a Todoist task: prod Jake past vague answers until it's something he could start now. Use for each task he keeps while processing the Todoist Inbox, for anything tagged needs-refinement, and when he wants one task clarified."
 metadata:
   reach: all
 ---
 
-# Refine one task
+# Refine a task
 
-Work through every step from what the task and the conversation already say.
-Show Jake only the result: title, why, done, context, slot and labels. Then ask,
-one question at a time, for what only he knows: why it matters, whether he's
-really going to do it, a person's name, a date. Offer a likely answer with each
-question, and leave the gap open until he answers.
+Prod Jake until the task is **refined**, which means it passes every check:
 
-1. **Why.** Write why it matters.
-2. **Done.** Write what done looks like: an end state you can see.
-3. **Two minutes.** If it takes less than that, like a text, Jake does it now.
-   Stop here.
-4. **Title.** Write the first physical action. Start with a verb and name the
-   specific person, place or thing.
-5. **Stranger test.** Could someone watching tell when Jake started and when he
-   finished? "Think about", "look into", "figure out", "plan" and "work on"
-   always fail. Ask and rewrite until it passes.
-6. **One action or a project?** If this one action doesn't reach done, it's a
-   project: break it out now, or tag it `needs-refinement`.
-7. **Context.** Put it in exactly one context project: Home, Work, Office,
-   Outside, Agenda or Calls. An Agenda task also gets the person's label.
-8. **Order.** Each context is in strict order, top task first. Look at what's
-   there and suggest a slot: "above X".
-9. **AI.** If AI could do most of the work, add the `do with AI` label.
+- **Title**: the first physical action, a verb plus the specific person, place or
+  thing. It passes the **stranger test**: someone watching could tell when he
+  started and when he finished. "Connect Slack to Claude" fails. "Open Slack's
+  app settings and turn on the Claude app" passes.
+- **Done**: the description names an end state you can see.
+- **Why**: the description says why it matters.
+- **Size**: this one action reaches done. Otherwise it's a project (below), and
+  its first step is refined too.
+- **Place**: one context (Home, Work, Office, Outside, Agenda or Calls) and a
+  slot in it, such as "above X", since each context is in strict order. An
+  Agenda task has the person's label.
+- **AI**: `do with AI` is on it if AI could do most of the work.
 
-The why and the done go in the description. A due date is only for a real
-deadline.
+If it takes under two minutes, Jake does it now instead.
+
+**"Put it in Work" answers Place.** So does "I'll sort it out later, put it in
+Work". Note the context and ask the next question.
+
+A task moves unrefined only when Jake says he knows it's unrefined: "it's vague,
+move it anyway", or yes to "Move it unrefined?" Ask him that, naming the checks
+that fail, when he keeps passing over your questions. Tag what he moves this way
+`needs-refinement`.
+
+## Prod
+
+Jake wants to be pushed. Send one question per message, and let him answer before
+you suggest any wording: a draft he can nod at is one he hasn't thought about. A
+title that already passes the stranger test, with an obvious done, needs none.
+
+1. **"When this is done, what exists that doesn't now?"** Push for a thing you
+   could point at: a sent message, a booked date, an empty shelf.
+2. **"What would you literally do first?"** Open which app, message whom, pick up
+   what?
+3. **Vague?** Name the word that fails and ask for the act inside it. "Look into
+   it" gets "What would you type into the search bar?" "Organize it" gets "Which
+   shelf do you empty first?"
+4. **Vague again?** Ask what's in the way, and push to fit:
+   - **Too big**: what could he finish in 15 minutes?
+   - **Waiting on someone**: what message does he send, and to whom?
+   - **An unmade decision**: what are the options, and what would settle it?
+   - **A missing fact**: getting it is the task. "Ask Paul what he wanted about
+     on-call."
+   - **Boring, or it doesn't matter**: what happens if he never does it?
+5. **Still vague?** Give him two real first actions, and have him choose one of
+   them, someday or trash.
+
+Then fill in the other checks from what he said, ask for what only he knows, and
+show him the refined task. Better wrong than vague: he can correct a specific
+step.
 
 ## Projects
 
@@ -42,8 +68,8 @@ step, and moves when that changes.
 
 ## Saving it
 
-Show the finished task, and save it when Jake says yes. If he's going through
-several, hold it for the batch instead.
+Save it when Jake says yes, or hold it for the batch when he's going through
+several. A due date is only for a real deadline.
 
 Labels and descriptions are replaced whole on an update, so send back the ones
 already there along with the new ones. `todoist-access` says how to reach
