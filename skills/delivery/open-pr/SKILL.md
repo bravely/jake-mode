@@ -14,6 +14,8 @@ per PR in the background, on that PR's diff alone:
 skepsis --no-open -f <base> -t <PR's top rev>
 ```
 
+In a Stack, load the `rolling-review` skill for when to start each one.
+
 When `$CLAUDE_CODE_MESSAGING_SOCKET` is set, add this option so the user's
 comments reach the session:
 
@@ -27,9 +29,13 @@ shows it, so the user can tell the reviews apart.
 
 ## 2. Hand over the link
 
-Send the full URL skepsis prints with a short summary, so the user can pick up
-the context cold: what the work is for, what this PR changes, and how it fits
-with any other PRs. Then wait for the user to say the review is done.
+Before any other work, send the full URL skepsis prints with a short summary, so
+the user can pick up the context cold: what the work is for, what this PR
+changes, and how it fits with any other PRs.
+
+The user can miss text sent between tool calls. So every turn's final message
+also lists the full skepsis URL of each PR still waiting for their review, one
+line per PR. Open a PR only after they say its review is done.
 
 With nobody there to review, go on, and say in the hand-off that the gate was
 skipped.
